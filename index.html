@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Personal Website</title>
+
+<script>
+    // JavaScript code for page navigation
+    document.addEventListener("DOMContentLoaded", function () {
+        const knowMoreBtn = document.getElementById("knowMoreBtn");
+        const backBtn = document.getElementById("backBtn");
+        const homeScreen = document.getElementById("home");
+        const aboutScreen = document.getElementById("about");
+
+        knowMoreBtn.addEventListener("click", function () {
+            homeScreen.classList.remove("active");
+            aboutScreen.classList.add("active");
+        });
+
+        backBtn.addEventListener("click", function () {
+            aboutScreen.classList.remove("active");
+            homeScreen.classList.add("active");
+        });
+    });
+</script>
+
+    <style>
+        /* GENERAL SETTINGS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050509;
+    color: #e5e5f0;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* BACKGROUND GRID */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background-image:
+        linear-gradient(rgba(130, 130, 180, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(130, 130, 180, 0.08) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+}
+
+/* MOVING NEON LIGHT */
+body::after {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 10% 50%,
+            rgba(0, 130, 255, 0.16),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 90% 50%,
+            rgba(145, 65, 255, 0.15),
+            transparent 35%
+        );
+
+    background-size: 200% 200%;
+    animation: neonMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes neonMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 50% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+
+/* PAGE SETTINGS */
+.screen {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 50px 20px;
+}
+
+.screen.active {
+    display: flex;
+}
+
+
+/* HOME PAGE */
+.home-screen {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+}
+
+.home-content {
+    max-width: 650px;
+    width: 100%;
+}
+
+
+/* PROFILE IMAGE */
+.image-box {
+    width: 210px;
+    height: 210px;
+    margin: 0 auto 30px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    border: 3px solid #7771d8;
+
+    box-shadow:
+        0 0 10px rgba(0, 145, 255, 0.5),
+        0 0 20px rgba(140, 70, 255, 0.3);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* HOME TEXT */
+.home-content h1 {
+    font-size: 42px;
+    line-height: 1.3;
+    color: #f0f0ff;
+    margin-bottom: 15px;
+}
+
+.home-content h1 span {
+    color: #8b91ff;
+    text-shadow: 0 0 10px rgba(90, 130, 255, 0.5);
+}
+
+.home-content p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #b9b9cc;
+    margin-bottom: 30px;
+}
+
+
+/* BUTTONS */
+.primary-btn,
+.back-btn {
+    padding: 13px 25px;
+    border: 1px solid #668bff;
+    border-radius: 5px;
+
+    background: rgba(30, 45, 90, 0.35);
+    color: #dce5ff;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.primary-btn:hover,
+.back-btn:hover {
+    background: rgba(60, 75, 150, 0.45);
+    border-color: #a18aff;
+
+    box-shadow:
+        0 0 10px rgba(0, 145, 255, 0.4),
+        0 0 15px rgba(145, 65, 255, 0.3);
+
+    transform: translateY(-2px);
+}
+
+
+/* ABOUT PAGE */
+.about-screen {
+    flex-direction: column;
+    align-items: center;
+}
+
+.about-container {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+
+/* ABOUT HEADING */
+.about-container > h1 {
+    text-align: center;
+    font-size: 38px;
+    color: #e5e5ff;
+    margin-bottom: 12px;
+}
+
+.about-container > h1 span {
+    color: #898dff;
+    text-shadow: 0 0 10px rgba(100, 110, 255, 0.5);
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9a9c0;
+    font-size: 15px;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+
+/* ABOUT ME RECTANGLES */
+.about-card {
+    background: rgba(13, 15, 30, 0.75);
+
+    border: 1px solid rgba(65, 145, 255, 0.65);
+    border-radius: 7px;
+
+    padding: 25px;
+    margin-bottom: 22px;
+
+    box-shadow: 0 0 10px rgba(35, 100, 200, 0.08);
+
+    transition: 0.3s ease;
+}
+
+.about-card:hover {
+    border-color: #8d83e9;
+
+    box-shadow:
+        0 0 10px rgba(40, 130, 255, 0.2),
+        0 0 15px rgba(135, 75, 255, 0.12);
+}
+
+
+/* CARD HEADINGS */
+.about-card h3 {
+    color: #91a8ff;
+    font-size: 17px;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+
+/* PARAGRAPHS */
+.about-card p {
+    color: #d0d0df;
+    font-size: 15px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+
+/* PERSONAL INFORMATION */
+.info-item {
+    margin-bottom: 15px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item h4 {
+    color: #a58aff;
+    font-size: 14px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+
+/* LISTS */
+.about-card ul {
+    padding-left: 22px;
+}
+
+.about-card li {
+    color: #cfcfe0;
+    margin-bottom: 18px;
+    line-height: 1.7;
+    padding-left: 5px;
+}
+
+.about-card li:last-child {
+    margin-bottom: 0;
+}
+
+.about-card li strong {
+    display: block;
+    color: #a58aff;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+
+/* CERTIFICATE IMAGE */
+.certificate-image {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.certificate-image img {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+
+    border: 1px solid #7775d9;
+    border-radius: 5px;
+}
+
+
+/* BACK BUTTON */
+.back-btn {
+    display: block;
+    margin: 35px auto 20px;
+}
+
+
+/* FOOTER */
+.home-footer {
+    text-align: center;
+    margin-top: 35px;
+    padding: 15px;
+    color: #77778d;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+@media screen and (max-width: 600px) {
+
+    .screen {
+        padding: 35px 15px;
+    }
+
+    .image-box {
+        width: 165px;
+        height: 165px;
+    }
+
+    .home-content h1 {
+        font-size: 32px;
+    }
+
+    .home-content p {
+        font-size: 14px;
+    }
+
+    .about-container > h1 {
+        font-size: 30px;
+    }
+
+    .about-card {
+        padding: 18px;
+    }
+
+    .about-card h3 {
+        font-size: 15px;
+    }
+
+    .about-card p,
+    .about-card li {
+        font-size: 14px;
+    }
+}
+* Add your CSS styles here */
+    </style>
+
+    <link rel="stylesheet" href=".css">
+</head>
+
+<body>
+
+    <!-- HOME PAGE -->
+    <section class="screen home-screen active" id="home">
+
+        <div class="home-content">
+
+            <!-- PROFILE PICTURE -->
+            <div class="image-box">
+                <img src="kelly.jpg"
+                     alt="My Picture">
+            </div>
+
+            <h1>
+                Welcome To <br>
+                <span>My Website</span>
+            </h1>
+
+            <p>
+                A little space to share who I am,
+                what I have learned, and what I hope to become.
+            </p>
+
+            <button class="primary-btn" id="knowMoreBtn">
+                Know More About Me →
+            </button>
+
+        </div>
+
+        <div class="home-footer">
+            <p>© 2026 | MY PERSONAL WEBSITE</p>
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT ME PAGE -->
+    <section class="screen about-screen" id="about">
+
+        <div class="about-container">
+
+            <h1>ABOUT <span>ME</span></h1>
+
+            <p class="subtitle">
+                Get to know more about my journey,
+                experiences, and dreams.
+            </p>
+
+
+            <!-- 01. INTRODUCTION -->
+            <div class="about-card">
+
+                <h3>01. A SHORT INTRODUCTION ABOUT ME</h3>
+
+                <p>
+                    Hello! I'm Kelly Alapide, a first-year Information
+                    Technology student at Catanduanes State University.
+                    I'm a curious and determined learner who embraces
+                    challenges, enjoys solving problems, and believes
+                    that every new experience is an opportunity to grow.
+                    I don't just aim to learn technology—I aim to use it
+                    to make a difference.
+                </p>
+
+            </div>
+
+
+            <!-- 02. PERSONAL INFORMATION -->
+            <div class="about-card">
+
+                <h3>02. PERSONAL INFORMATION</h3>
+
+                <div class="info-item">
+                    <h4>NAME</h4>
+                    <p>Kelly G. Alapide</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>AGE</h4>
+                    <p>18 years old</p>
+                </div>
+
+                <div class="info-item">
+                    <h4>ADDRESS</h4>
+                    <p>Batong Paloway, San Andres, Catanduanes</p>
+                </div>
+
+            </div>
+
+
+            <!-- 03. MY HOBBIES -->
+            <div class="about-card">
+
+                <h3>03. MY HOBBIES</h3>
+
+                <ul>
+                    <li>
+                        <strong>ARTS AND CRAFTS</strong>
+                        <p>
+                            Drawing, painting, poster making,
+                            paper mache, and other creative activities.
+                        </p>
+                    </li>
+
+                    <li>
+                        <strong>BOARD GAMES</strong>
+                        <p>Chess, Monopoly, and Scrabble.</p>
+                    </li>
+
+                    <li>
+                        <strong>MATHEMATICS AND PUZZLES</strong>
+                        <p>
+                            Sudoku, Rubik's Cube, jigsaw puzzles,
+                            and word puzzles.
+                        </p>
+                    </li>
+
+                    <li>
+                        <strong>MUSIC AND LITERATURE</strong>
+                        <p>
+                            Singing, playing guitar, flute, and lyre,
+                            reading books, manga, and manhwa,
+                            and creating poems.
+                        </p>
+                    </li>
+
+                    <li>
+                        <strong>WATCHING</strong>
+                        <p>Movies, series, and anime.</p>
+                    </li>
+
+                    <li>
+                        <strong>SPORTS</strong>
+                        <p>Badminton.</p>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- 04. EDUCATION -->
+            <div class="about-card">
+
+                <h3>04. EDUCATION</h3>
+
+                <ul>
+                    <li>
+                        <strong>ELEMENTARY</strong>
+                        <p>Batong Paloway Elementary School</p>
+                    </li>
+
+                    <li>
+                        <strong>SECONDARY EDUCATION</strong>
+                        <p>San Andres Vocational School</p>
+                        <p>Strand: Technical Drafting and Animation</p>
+                    </li>
+
+                    <li>
+                        <strong>COLLEGE</strong>
+                        <p>Catanduanes State University</p>
+                        <p>
+                            Course: Bachelor of Science in
+                            Information Technology
+                        </p>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <!-- 05. CERTIFICATION -->
+            <div class="about-card">
+
+                <h3>05. CERTIFICATION</h3>
+
+                <p>CSS NC II Passer</p>
+
+                <div class="certificate-image">
+                    <img src="award.jpg"
+                         alt="CSS NC II Certificate">
+                </div>
+
+            </div>
+
+
+            <!-- 06. MY GOAL -->
+            <div class="about-card">
+
+                <h3>06. MY GOAL</h3>
+
+                <p>
+                    My goal is to successfully complete this program,
+                    graduate with the knowledge and skills needed in
+                    the field of Information Technology, and become a
+                    competent and successful IT professional.
+
+                    Throughout this journey, I aim to continuously learn,
+                    improve my abilities, and gain valuable experiences
+                    that will prepare me for future challenges.
+
+                    I aspire to use technology not only to build a
+                    successful career but also to make a positive impact
+                    on people's lives by creating solutions, solving
+                    technical problems, and making technology more
+                    accessible and useful to everyone.
+
+                    Ultimately, I want to become someone who uses
+                    knowledge, innovation, and dedication to help others
+                    and contribute to a better future through technology.
+                </p>
+
+            </div>
+
+
+            <!-- BACK BUTTON -->
+            <button class="back-btn" id="backBtn">
+                ← Back to Home
+            </button>
+
+        </div>
+
+        <div class="home-footer">
+            <p>© 2026 | MY PERSONAL WEBSITE</p>
+        </div>
+
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script src=".js"></script>
+
+</body>
+</html>
